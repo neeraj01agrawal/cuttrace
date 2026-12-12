@@ -1,0 +1,29 @@
+name: cuttrace
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  flutter_svg: ^2.6.0
+  image: ^4.13.1
+  image_picker: ^1.2.4
+  material_ui: ^1.1.0
+  path_provider: ^2.1.6
+  provider: ^6.1.6
+  purchases_flutter: ^12.2.0
+  share_plus: ^13.3.1
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
