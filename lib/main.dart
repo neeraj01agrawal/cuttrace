@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'app.dart';
 import 'pipeline/background.dart';
 import 'pipeline/tracer.dart';
+import 'pipeline/vtracer_tracer.dart';
 import 'services/design_library.dart';
 import 'services/purchases_service.dart';
 import 'services/save_quota.dart';
@@ -21,8 +22,7 @@ Future<void> main() async {
         ChangeNotifierProvider.value(value: quota),
         ChangeNotifierProvider.value(value: library),
         Provider<BackgroundRemover>.value(value: VisionBackgroundRemover()),
-        // PENDING: replace with the vtracer tracer after the quality test.
-        Provider<Tracer>.value(value: const BasicTracer()),
+        Provider<Tracer>.value(value: const VtracerTracer()),
       ],
       child: const CutTraceApp(),
     ),

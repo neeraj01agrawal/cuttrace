@@ -7,13 +7,17 @@ environment:
   sdk: ^3.14.3
 
 dependencies:
+  code_assets: ^2.2.0
+  ffi: ^2.2.0
   flutter:
     sdk: flutter
   flutter_secure_storage: ^11.2.0
   flutter_svg: ^2.6.0
+  hooks: ^2.2.0
   image: ^4.13.1
   image_picker: ^1.2.4
   material_ui: ^1.1.0
+  native_toolchain_rust: ^1.1.2
   path_provider: ^2.1.6
   provider: ^6.1.6
   purchases_flutter: ^12.2.0

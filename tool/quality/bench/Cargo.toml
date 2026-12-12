@@ -1,0 +1,9 @@
+[package]
+name = "trace_bench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+image = "0.25"
+resvg = "0.51.0"
+vtracer = "1.0.0"

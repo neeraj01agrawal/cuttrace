@@ -24,25 +24,23 @@ and laser engravers. Everything runs on the phone; there is no server.
 | Machine defaults (speck size, smoothing, units) | `lib/models/machine.dart` |
 | Clean-up steps | `lib/pipeline/cleanup.dart`, `lib/pipeline/pipeline.dart` |
 | Background removal (Apple Vision, iOS 17+) | `lib/pipeline/background.dart`, `ios/Runner/SubjectMaskChannel.swift` |
-| **Tracing (pending)** | `lib/pipeline/tracer.dart` |
+| Tracing (vtracer on the phone) | `native/`, `lib/pipeline/vtracer_tracer.dart`, settings in `lib/pipeline/tracer.dart` |
 | SVG file with real-world size | `lib/pipeline/svg_writer.dart` |
 | 3 free saves (kept in the Keychain, so reinstalling doesn't reset them) | `lib/services/save_quota.dart` |
 | RevenueCat | `lib/services/purchases_service.dart`, `lib/screens/paywall_screen.dart` |
 | Screens | `lib/screens/` |
 
-## Tracing: waiting on the quality test
+## Tracing
 
-The app currently uses `BasicTracer`, a simple Dart stand-in that follows
-pixel edges and straightens them. It works end to end, but curves are made of
-short straight lines. When the quality test reports:
+The quality test said **go** for vtracer (results and method in
+`tool/quality/RESULTS.md`). It runs on the phone: `native/` is a small Rust
+library around vtracer, and `hook/build.dart` compiles it into the app
+automatically for iPhone, simulator, Android and test machines. Building
+needs Rust (rustup) installed; `native/rust-toolchain.toml` pins the version.
 
-- **Go**: add `VtracerTracer` (vtracer compiled for iOS, called over FFI),
-  put the best settings into `TraceSettings.cricut` / `TraceSettings.laser`,
-  and switch the `Tracer` provider in `lib/main.dart`.
-- **No-go**: keep the stand-in (or the alternative the test recommends) and
-  tune it.
-
-Every spot to change is marked `PENDING` in the code.
+Settings: Cricut smoothing 1.0, laser 0.7, vtracer's speck filter off (the
+clean-up already removes specks). If vtracer ever fails on a device, the app
+falls back to the simple Dart tracer so saving still works.
 
 ## Setup
 

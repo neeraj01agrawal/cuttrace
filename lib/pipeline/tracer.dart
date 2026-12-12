@@ -3,34 +3,30 @@ import 'package:flutter/foundation.dart';
 import 'mask.dart';
 
 /// Settings passed to the tracer. Names follow vtracer's options.
-///
-/// PENDING: these defaults are vtracer's own. Replace them with the best
-/// settings from the tracing quality test before release.
+/// Values come from the tracing quality test (tool/quality/RESULTS.md).
 class TraceSettings {
-  final int filterSpeckle; // drop patches smaller than this (pixels)
+  final int filterSpeckle; // vtracer's own speck filter (side, px); clean-up already removes specks
   final int cornerThreshold; // degrees; smaller = more corners kept
   final double lengthThreshold; // min segment length (pixels)
-  final double spliceThreshold; // degrees; spline splitting
-  final int maxIterations;
+  final int spliceThreshold; // degrees; spline splitting
+  final double simplify; // curve smoothing tolerance in px (0 = off)
   final int pathPrecision; // decimal places in the SVG
-  final TraceMode mode;
 
   const TraceSettings({
-    this.filterSpeckle = 4,
+    this.filterSpeckle = 1,
     this.cornerThreshold = 60,
     this.lengthThreshold = 4.0,
     this.spliceThreshold = 45,
-    this.maxIterations = 10,
+    this.simplify = 1.0,
     this.pathPrecision = 2,
-    this.mode = TraceMode.spline,
   });
 
-  // PENDING: per-machine settings from the quality test.
-  static const cricut = TraceSettings();
-  static const laser = TraceSettings();
-}
+  /// Smoother curves for blades.
+  static const cricut = TraceSettings(simplify: 1.0);
 
-enum TraceMode { spline, polygon }
+  /// Keeps a little more detail for engraving.
+  static const laser = TraceSettings(simplify: 0.7);
+}
 
 /// Turns a black-and-white mask into SVG path data ("d" strings), in pixel
 /// coordinates of the mask. Implementations do the heavy work off the main
@@ -40,11 +36,8 @@ abstract class Tracer {
   Future<List<String>> trace(Mask mask, TraceSettings settings);
 }
 
-/// Stand-in tracer written in Dart: exact pixel outlines, lightly
-/// straightened. It keeps the app usable end to end until vtracer is wired
-/// in (or acts as the fallback if the quality test says no-go).
-///
-/// PENDING: swap in VtracerTracer (on-device, via FFI) after the go/no-go.
+/// Simple tracer written in Dart: exact pixel outlines, lightly
+/// straightened. Used only if vtracer fails on a device.
 class BasicTracer implements Tracer {
   const BasicTracer();
 
