@@ -30,3 +30,31 @@ Read this first if you are picking up the work in a new session (on a laptop or 
 - Add memorial photo and family/wedding photo pages.
 - Marketing kit: 10 Pinterest pins, 3 community posts, and a 20-second demo video.
 - Later: test a one-time pack price, add analytics, add background removal on the web, then the iPhone app.
+
+## Decisions made so far, and why
+- **Owner mode.** Claude runs the business end to end: decides, builds, and drives sales and monthly revenue.
+  Ask the owner only when truly needed: payments, passwords, identity checks, bank details.
+- **Website first, not the App Store.** The owner has no iPhone, and Apple's $99/year fee is too high for now.
+  Publish the iPhone app once revenue covers that fee.
+- **Prices:** 3 free saves, then $7.99/month or $39.99/year.
+  Lemon Squeezy takes about 5% + $0.50 per sale. If it doesn't support the owner's country, use Paddle or Gumroad.
+- **Name and domain:** PhotoToCut (phototocut.com) is preferred; backups are cuttrace.app and getcuttrace.com.
+  Buy from Cloudflare Registrar or Porkbun. Never use "Cricut" in the name or domain (trademark).
+  The github.io address works for now, but a real domain is better for search and for trust.
+- **Why people would pay when free tools exist** (Adobe Express, Creative Fabrica, Design Bundles):
+  our files come out ready to cut, with specks removed, holes kept and lines smoothed, and set up for Cricut or laser.
+  Free tools give generic traces that need fixing by hand.
+  The best payers are small Etsy sellers who make many designs a week.
+  Before marketing, prove this with a side-by-side comparison.
+
+## Marketing plan
+1. **Search pages** for specific searches, e.g. "pet photo to svg", "handwriting to svg", "photo to laser engraving file".
+   More are planned: memorial photos, family and wedding photos.
+2. **Pinterest:** before-and-after pins that link to the matching page. This is the main free traffic source for crafters.
+3. **Facebook groups and Reddit** (Cricut, laser and Etsy-seller groups): helpful posts with real examples.
+   The owner publishes them from their own account; Claude writes them.
+4. **Short demo videos** (about 20 seconds) for Pinterest, TikTok and YouTube Shorts.
+5. **Paid ads** only after free channels convert, and only with the owner's approval of the budget.
+6. Also: collect emails, offer a referral reward, and test a one-time pack price.
+
+Targets: the first 10 paying customers in month 1, and 75–100 subscribers by month 3.
