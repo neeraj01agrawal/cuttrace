@@ -1,0 +1,8 @@
+node_modules/
+dist/
+pages.json
+# generated pages (built from scripts/pages.mjs)
+/index.html
+/*/index.html
+!/src/
+src/engine-pkg/

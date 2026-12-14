@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://neeraj01agrawal.github.io/cuttrace/sitemap.xml

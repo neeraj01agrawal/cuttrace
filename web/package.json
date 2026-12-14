@@ -1,0 +1,18 @@
+{
+  "name": "cuttrace-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "engine": "cd engine && cargo build --release --target wasm32-unknown-unknown && wasm-bindgen --target web --out-dir ../src/engine-pkg target/wasm32-unknown-unknown/release/cuttrace_engine.wasm",
+    "pages": "node scripts/gen-pages.mjs",
+    "dev": "npm run pages && vite",
+    "build": "npm run pages && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
